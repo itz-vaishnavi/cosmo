@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LUMIÈRE | Curated Collections</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Montserrat:wght@300;400;600&display=swap" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+
+    <style>
+        :root {
+            --primary: #fdfaf7;
+            --accent: #d4a373;
+            --dark: #2c2c2c;
+            --white: #ffffff;
+            --soft-gold: #e9d1b7;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            background-color: var(--primary);
+            color: var(--dark);
+            font-family: 'Montserrat', sans-serif;
+            overflow-x: hidden;
+            cursor: none;
+        }
+
+        #custom-cursor {
+            width: 20px; height: 20px;
+            background: var(--accent);
+            border-radius: 50%;
+            position: fixed;
+            pointer-events: none;
+            z-index: 9999;
+            transition: transform 0.15s ease-out;
+        }
+
+        nav {
+            display: flex; justify-content: space-between; align-items: center;
+            padding: 30px 8%;
+            position: fixed; width: 100%; z-index: 1000;
+            background: rgba(253, 250, 247, 0.8);
+            backdrop-filter: blur(15px);
+            border-bottom: 1px solid rgba(212, 163, 115, 0.1);
+        }
+
+        .logo { font-family: 'Playfair Display', serif; font-size: 28px; font-weight: 700; letter-spacing: 6px; }
+
+        .nav-links {
+            display: flex;
+            gap: 40px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--dark);
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-weight: 600;
+            transition: 0.3s;
+        }
+
+        .nav-links a:hover { color: var(--accent); }
+
+        .blob {
+            position: absolute;
+            filter: blur(80px);
+            border-radius: 50%;
+            z-index: -1;
+            opacity: 0.4;
+            pointer-events: none;
+        }
+
+        .collection-header {
+            padding: 180px 8% 60px;
+            text-align: center;
+            position: relative;
+        }
+
+        .collection-header h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(3rem, 6vw, 5rem);
+            font-weight: 400;
+            margin-bottom: 20px;
+        }
+
+        .filter-container {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin-bottom: 50px;
+        }
+
+        .filter-btn {
+            background: none;
+            border: none;
+            font-family: 'Montserrat', sans-serif;
+            text-transform: uppercase;
+            font-size: 12px;
+            letter-spacing: 2px;
+            cursor: pointer;
+            padding-bottom: 5px;
+            border-bottom: 1px solid transparent;
+            transition: 0.3s;
+            color: #888;
+        }
+
+        .filter-btn.active {
+            color: var(--dark);
+            border-bottom: 1px solid var(--accent);
+        }
+
+        .collection-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 40px;
+            padding: 0 8% 100px;
+            position: relative;
+        }
+
+        .item-card {
+            background: var(--white);
+            padding: 15px;
+            border-radius: 15px;
+            position: relative;
+            overflow: hidden;
+            opacity: 0;
+            transform: translateY(30px);
+            transition: transform 0.3s ease;
+        }
+
+        .item-card:hover { transform: translateY(-5px); }
+
+        .item-img-box {
+            width: 100%;
+            height: 450px;
+            background: #eee;
+            overflow: hidden;
+            border-radius: 10px;
+            margin-bottom: 20px;
+        }
+
+        .item-card img {
+            width: 100%; height: 100%;
+            object-fit: cover;
+            transition: 1.5s cubic-bezier(0.19, 1, 0.22, 1);
+        }
+
+        .item-card:hover img { transform: scale(1.08); }
+
+        .item-info { text-align: left; padding: 0 5px; }
+        .item-info h3 { font-family: 'Playfair Display', serif; font-size: 1.4rem; margin-bottom: 5px; }
+        .item-info p { font-size: 16px; font-weight: 500; color: var(--dark); margin-bottom: 20px; }
+
+        .tag {
+            font-size: 10px;
+            text-transform: uppercase;
+            color: var(--accent);
+            letter-spacing: 1px;
+            margin-bottom: 5px;
+            display: block;
+        }
+
+        /* Black Box Add to Bag Button - Now positioned below price */
+        .btn-quick-add {
+            background: var(--dark); 
+            padding: 14px 0; 
+            width: 100%;
+            color: white; 
+            border: none; 
+            text-transform: uppercase; 
+            font-size: 10px; 
+            letter-spacing: 2px; 
+            font-weight: 700;
+            cursor: pointer;
+            transition: 0.3s;
+            margin-top: 10px;
+        }
+        
+        .btn-quick-add:hover { background: var(--accent); }
+
+        /* Modal Styles */
+        .modal {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.6);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 10000;
+            backdrop-filter: blur(8px);
+        }
+
+        .modal-content {
+            background: var(--primary);
+            padding: 60px;
+            border-radius: 20px;
+            text-align: center;
+            max-width: 500px;
+            width: 90%;
+            transform: scale(0.8);
+            opacity: 0;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.1);
+        }
+
+        .modal button {
+            background: var(--dark);
+            color: white;
+            padding: 15px 40px;
+            border: none;
+            text-transform: uppercase;
+            font-size: 11px;
+            letter-spacing: 2px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .modal button:hover { background: var(--accent); }
+
+        footer {
+            padding: 60px 8%;
+            text-align: center;
+            border-top: 1px solid rgba(212, 163, 115, 0.1);
+            background: var(--primary);
+        }
+
+        .copyright {
+            font-size: 11px;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            opacity: 0.6;
+        }
+    </style>
+</head>
+<body>
+
+    <div id="custom-cursor"></div>
+
+    <nav>
+        <div class="logo">LUMIÈRE</div>
+        <ul class="nav-links">
+            <li><a href="home.html">Home</a></li>
+            <li><a href="shop.html">Shop</a></li>
+            <li><a href="collections.html">Collections</a></li>
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="contact.html">Contact Us</a></li>
+        </ul>
+        <div class="cart-icon" style="font-weight: 600;">BAG (<span id="cart-count">0</span>)</div>
+    </nav>
+
+    <div class="modal" id="cartModal">
+        <div class="modal-content" id="modal-content">
+            <h2 id="modalText" style="font-family: 'Playfair Display', serif; font-size: 2.5rem;">Added!</h2>
+            <p style="margin: 20px 0; color: #666;">Your radiant journey begins.</p>
+            <button onclick="closeModal()">Continue Browsing</button>
+        </div>
+    </div>
+
+    <div class="blob" style="width: 400px; height: 400px; top: 10%; left: -100px; background: var(--soft-gold);"></div>
+    <div class="blob" style="width: 300px; height: 300px; bottom: 20%; right: -50px; background: #f8edeb;"></div>
+
+    <header class="collection-header">
+        <span class="tag" id="category-label">All Collections</span>
+        <h1>Curated Radiance</h1>
+        <div class="filter-container">
+            <button class="filter-btn active" onclick="filterItems('all')">All</button>
+            <button class="filter-btn" onclick="filterItems('skincare')">Skincare</button>
+            <button class="filter-btn" onclick="filterItems('ritual')">Rituals</button>
+            <button class="filter-btn" onclick="filterItems('new')">New In</button>
+        </div>
+    </header>
+
+    <main class="collection-grid" id="grid">
+        <div class="item-card skincare">
+            <div class="item-img-box">
+                <img src="https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?auto=format&fit=crop&w=800&q=80" alt="Face Oil">
+            </div>
+            <div class="item-info">
+                <span class="tag">Skincare</span>
+                <h3>Golden Hour Oil</h3>
+                <p>₹5,200</p>
+                <button class="btn-quick-add" onclick="updateCart()">Add to Bag</button>
+            </div>
+        </div>
+
+        <div class="item-card ritual new">
+            <div class="item-img-box">
+                <img src="https://images.unsplash.com/photo-1608248597279-f99d160bfcbc?auto=format&fit=crop&w=800&q=80" alt="Candle">
+            </div>
+            <div class="item-info">
+                <span class="tag">Ritual</span>
+                <h3>Ethereal Candle</h3>
+                <p>₹3,150</p>
+                <button class="btn-quick-add" onclick="updateCart()">Add to Bag</button>
+            </div>
+        </div>
+
+        <div class="item-card skincare new">
+            <div class="item-img-box">
+                <img src="https://images.unsplash.com/photo-1601049541289-9b1b7bbbfe19?auto=format&fit=crop&w=800&q=80" alt="Serum">
+            </div>
+            <div class="item-info">
+                <span class="tag">Skincare</span>
+                <h3>Cloud Serum</h3>
+                <p>₹4,600</p>
+                <button class="btn-quick-add" onclick="updateCart()">Add to Bag</button>
+            </div>
+        </div>
+        
+        <div class="item-card ritual">
+            <div class="item-img-box">
+                <img src="https://images.unsplash.com/photo-1552046122-03184de85e08?auto=format&fit=crop&w=800&q=80" alt="Quartz">
+            </div>
+            <div class="item-info">
+                <span class="tag">Ritual</span>
+                <h3>Rose Quartz Roller</h3>
+                <p>₹2,100</p>
+                <button class="btn-quick-add" onclick="updateCart()">Add to Bag</button>
+            </div>
+        </div>
+
+        <div class="item-card skincare new">
+            <div class="item-img-box">
+                <img src="https://images.unsplash.com/photo-1615396899839-c99c121888b0?auto=format&fit=crop&w=800&q=80" alt="Botanical Mist">
+            </div>
+            <div class="item-info">
+                <span class="tag">Skincare</span>
+                <h3>Botanical Mist</h3>
+                <p>₹1,850</p>
+                <button class="btn-quick-add" onclick="updateCart()">Add to Bag</button>
+            </div>
+        </div>
+
+        <div class="item-card skincare ritual">
+            <div class="item-img-box">
+                <img src="https://images.unsplash.com/photo-1608571423902-eed4a5ad8108?auto=format&fit=crop&w=800&q=80" alt="Midnight Elixir">
+            </div>
+            <div class="item-info">
+                <span class="tag">New In</span>
+                <h3>Midnight Elixir</h3>
+                <p>₹7,400</p>
+                <button class="btn-quick-add" onclick="updateCart()">Add to Bag</button>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <p class="copyright">© 2026 LUMIÈRE BEAUTÉ — ALL RIGHTS RESERVED</p>
+    </footer>
+
+    <script>
+        gsap.registerPlugin(ScrollTrigger);
+
+        // 1. Cursor Logic
+        const cursor = document.getElementById('custom-cursor');
+        document.addEventListener('mousemove', (e) => {
+            gsap.to(cursor, { x: e.clientX - 10, y: e.clientY - 10, duration: 0.2 });
+        });
+
+        // 2. Entrance Animation
+        window.addEventListener('load', () => {
+            const tl = gsap.timeline();
+            tl.from("nav", { y: -100, opacity: 0, duration: 1 })
+              .from(".collection-header h1", { opacity: 0, y: 30, duration: 1 }, "-=0.5")
+              .from(".filter-btn", { opacity: 0, y: 10, stagger: 0.1, duration: 0.8 }, "-=0.8");
+            
+            animateCards();
+        });
+
+        function animateCards() {
+            gsap.to(".item-card", {
+                opacity: 1,
+                y: 0,
+                stagger: 0.1,
+                duration: 1,
+                ease: "power2.out",
+                scrollTrigger: {
+                    trigger: ".collection-grid",
+                    start: "top 85%"
+                }
+            });
+        }
+
+        // 3. Filtering Logic
+        function filterItems(category) {
+            document.querySelectorAll('.filter-btn').forEach(btn => btn.classList.remove('active'));
+            event.target.classList.add('active');
+
+            document.getElementById('category-label').innerText = category === 'all' ? 'All Collections' : category;
+
+            const items = document.querySelectorAll('.item-card');
+            
+            gsap.to(items, {
+                opacity: 0,
+                y: 20,
+                duration: 0.3,
+                onComplete: () => {
+                    items.forEach(item => {
+                        if (category === 'all' || item.classList.contains(category)) {
+                            item.style.display = 'block';
+                        } else {
+                            item.style.display = 'none';
+                        }
+                    });
+                    gsap.to(".item-card[style*='display: block']", { opacity: 1, y: 0, duration: 0.5, stagger: 0.05 });
+                }
+            });
+        }
+
+        // Cart Logic
+        let cartCount = 0;
+        function updateCart() {
+            cartCount++;
+            document.getElementById('cart-count').innerText = cartCount;
+            
+            // Animation for cart icon
+            gsap.fromTo(".cart-icon", { scale: 1.3 }, { scale: 1, duration: 0.3, color: '#d4a373' });
+            setTimeout(() => {
+                gsap.to(".cart-icon", { color: '#2c2c2c', duration: 0.3 });
+            }, 500);
+
+            // Trigger Modal
+            const modal = document.getElementById('cartModal');
+            const modalContent = document.getElementById('modal-content');
+            modal.style.display = 'flex';
+            gsap.to(modalContent, { opacity: 1, scale: 1, duration: 0.5, ease: "power2.out" });
+        }
+
+        function closeModal() {
+            const modal = document.getElementById('cartModal');
+            const modalContent = document.getElementById('modal-content');
+            gsap.to(modalContent, { opacity: 0, scale: 0.8, duration: 0.3, onComplete: () => {
+                modal.style.display = 'none';
+            }});
+        }
+
+        // Cursor Scaling Hover Effects
+        const hoverables = document.querySelectorAll('button, a, .item-card, .filter-btn');
+        hoverables.forEach(item => {
+            item.onmouseenter = () => gsap.to(cursor, { scale: 3, background: 'rgba(212, 163, 115, 0.2)' });
+            item.onmouseleave = () => gsap.to(cursor, { scale: 1, background: '#d4a373' });
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LUMIÈRE | Our Heritage</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Montserrat:wght@300;400;600&display=swap" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+
+    <style>
+        :root {
+            --primary: #fdfaf7;
+            --accent: #d4a373;
+            --dark: #2c2c2c;
+            --white: #ffffff;
+            --bg-secondary: #f4ece6;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            background-color: var(--primary);
+            color: var(--dark);
+            font-family: 'Montserrat', sans-serif;
+            overflow-x: hidden;
+            cursor: none;
+        }
+        
+        /* Navigation */
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 25px 8%;
+            position: fixed;
+            width: 100%;
+            z-index: 1000;
+            background: rgba(253, 250, 247, 0.85);
+            backdrop-filter: blur(15px);
+            border-bottom: 1px solid rgba(212, 163, 115, 0.1);
+        }
+
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 24px;
+            font-weight: 700;
+            letter-spacing: 6px;
+        }
+
+        /* Added Nav Links Styles */
+        .nav-links {
+            display: flex;
+            gap: 40px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--dark);
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-weight: 600;
+            transition: 0.3s;
+        }
+
+        .nav-links a:hover { color: var(--accent); }
+
+        .cart-icon {
+            font-size: 11px;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        /* Custom Cursor */
+        #custom-cursor {
+            width: 18px;
+            height: 18px;
+            background: var(--accent);
+            border-radius: 50%;
+            position: fixed;
+            pointer-events: none;
+            z-index: 9999;
+            mix-blend-mode: multiply;
+        }
+
+        /* Hero Section */
+        .about-hero {
+            height: 80vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+        }
+
+        .about-hero h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(3rem, 7vw, 5rem);
+            font-weight: 400;
+            line-height: 1.2;
+            margin-top: 20px;
+            opacity: 0;
+            transform: translateY(30px);
+        }
+
+        /* Content Sections */
+        .story-section {
+            display: flex;
+            min-height: 80vh;
+            align-items: center;
+            padding: 80px 12%;
+            gap: 10%;
+        }
+
+        .story-section:nth-child(even) { flex-direction: row-reverse; }
+
+        .story-img {
+            flex: 1;
+            height: 480px;
+            max-width: 450px;
+            overflow: hidden;
+            border-radius: 2px;
+            opacity: 0;
+            transform: scale(0.95);
+            box-shadow: 0 15px 35px rgba(0,0,0,0.03);
+        }
+
+        .story-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 2.5s ease;
+        }
+
+        .story-text {
+            flex: 1;
+        }
+
+        .story-text h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(1.8rem, 3vw, 2.5rem);
+            margin-bottom: 20px;
+            font-weight: 400;
+        }
+
+        .story-text p {
+            line-height: 1.8;
+            color: #555;
+            margin-bottom: 25px;
+            font-size: 1rem;
+            max-width: 480px;
+        }
+
+        /* Core Pillars Section */
+        .values-section {
+            padding: 120px 8%;
+            background: var(--bg-secondary);
+            text-align: center;
+        }
+
+        .values-section h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.5rem;
+            margin-bottom: 60px;
+            font-weight: 400;
+        }
+
+        .values-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .value-card {
+            background: var(--white);
+            padding: 50px 35px;
+            border-radius: 2px;
+            text-align: left;
+            transition: transform 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+        }
+
+        .value-card h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.4rem;
+            margin-bottom: 12px;
+        }
+
+        .value-card p {
+            font-size: 0.9rem;
+            line-height: 1.6;
+            color: #777;
+        }
+
+        footer {
+            padding: 60px 8%;
+            text-align: center;
+            font-size: 10px;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            opacity: 0.5;
+        }
+
+        @media (max-width: 968px) {
+            .nav-links { display: none; }
+            .story-section { flex-direction: column !important; padding: 60px 8%; text-align: center; }
+            .story-img { width: 100%; height: 350px; margin-bottom: 40px; }
+            .story-text p { margin: 0 auto 25px; }
+            #custom-cursor { display: none; }
+            body { cursor: auto; }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="custom-cursor"></div>
+    
+    <nav>
+        <div class="logo">LUMIÈRE</div>
+        <ul class="nav-links">
+            <li><a href="home.html">Home</a></li>
+            <li><a href="shop.html">Shop</a></li>
+            <li><a href="collections.html">Collections</a></li>
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="contact.html">Contact Us</a></li>
+        </ul>
+        <div class="cart-icon" style="font-weight: 600;">BAG (<span id="cart-count">0</span>)</div>
+    </nav>
+
+    <header class="about-hero">
+        <span style="text-transform: uppercase; letter-spacing: 5px; font-size: 10px; color: var(--accent); font-weight: 600;">Our Philosophy</span>
+        <h1 id="main-title">The Art of <br>Modern Radiance</h1>
+    </header>
+
+    <section class="story-section">
+        <div class="story-img reveal-img">
+            <img src="https://kapricamakeup.com/images/2024/numbertracker/May/article_2_2.webp" alt="Sustainable Botanical Harvest">
+        </div>
+        <div class="story-text">
+            <h2>The Botanical Origin</h2>
+            <p>LUMIÈRE was born in the golden hour of the Mediterranean lavender fields. We believe that skin thrives best when treated with ingredients it recognizes. Every flower, root, and seed is harvested at the peak of its potency.</p>
+            <div style="width: 40px; height: 1px; background: var(--accent);"></div>
+        </div>
+    </section>
+
+    <section class="story-section">
+        <div class="story-img reveal-img">
+            <img src="science meets souls.webp" alt="Minimalist Science Atelier">
+        </div>
+        <div class="story-text">
+            <h2>Science Meets Soul</h2>
+            <p>Our lab works at the intersection of molecular science and traditional herbalism. By cold-pressing our ingredients, we ensure that every drop of serum retains its cellular intelligence.</p>
+            <div style="width: 40px; height: 1px; background: var(--accent);"></div>
+        </div>
+    </section>
+
+    <section class="values-section">
+        <h2>Our Core Pillars</h2>
+        <div class="values-grid">
+            <div class="value-card">
+                <h3>01. Absolute Purity</h3>
+                <p>We've banned over 2,000 questionable ingredients. Our clinical-grade standard ensures no synthetic fillers or fragrances.</p>
+            </div>
+
+            <div class="value-card">
+                <h3>02. Ethical Spirit</h3>
+                <p>Cruelty-free is our baseline. We partner directly with fair-trade, small-scale farmers to ensure biodiversity.</p>
+            </div>
+
+            <div class="value-card">
+                <h3>03. Deep Transparency</h3>
+                <p>From seed to serum. We invite you to trace every batch back to its harvest origin. You have the right to know.</p>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        &copy; 2026 LUMIÈRE BEAUTÉ — ALL RIGHTS RESERVED
+    </footer>
+
+    <script>
+        gsap.registerPlugin(ScrollTrigger);
+
+        const cursor = document.getElementById('custom-cursor');
+        document.addEventListener('mousemove', (e) => {
+            gsap.to(cursor, { 
+                x: e.clientX - 9, 
+                y: e.clientY - 9, 
+                duration: 0.2, 
+                ease: "power3.out" 
+            });
+        });
+
+        window.addEventListener('load', () => {
+            gsap.to("#main-title", { opacity: 1, y: 0, duration: 1.5, ease: "power4.out" });
+        });
+
+        gsap.utils.toArray(".story-section").forEach(section => {
+            const img = section.querySelector(".reveal-img");
+            const text = section.querySelector(".story-text");
+
+            gsap.to(img, {
+                opacity: 1,
+                scale: 1,
+                duration: 1.4,
+                scrollTrigger: {
+                    trigger: section,
+                    start: "top 85%",
+                }
+            });
+
+            gsap.from(text, {
+                opacity: 0,
+                y: 30,
+                duration: 1,
+                scrollTrigger: {
+                    trigger: section,
+                    start: "top 85%",
+                }
+            });
+        });
+
+        gsap.from(".value-card", {
+            opacity: 0,
+            y: 30,
+            stagger: 0.15,
+            duration: 0.8,
+            ease: "power2.out",
+            scrollTrigger: {
+                trigger: ".values-section",
+                start: "top 75%"
+            }
+        });
+
+        const interactiveElements = document.querySelectorAll('.value-card, .logo, .nav-links a, footer');
+        interactiveElements.forEach(item => {
+            item.onmouseenter = () => {
+                gsap.to(cursor, { scale: 2.5, background: 'rgba(212, 163, 115, 0.1)', border: '1px solid #d4a373' });
+            };
+            item.onmouseleave = () => {
+                gsap.to(cursor, { scale: 1, background: '#d4a373', border: 'none' });
+            };
+        });
+    </script>
+</body>
+</html>

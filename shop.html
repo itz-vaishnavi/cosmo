@@ -1,0 +1,785 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>LUMIÈRE | Natural Radiance</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Montserrat:wght@300;400;600&display=swap" rel="stylesheet">
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+
+
+
+    <style>
+
+        :root {
+
+            --primary: #fdfaf7;
+
+            --accent: #d4a373;
+
+            --dark: #2c2c2c;
+
+            --soft-gold: #e9d1b7;
+
+            --white: #ffffff;
+
+        }
+
+
+
+        * {
+
+            margin: 0;
+
+            padding: 0;
+
+            box-sizing: border-box;
+
+        }
+
+
+
+        body {
+
+            background-color: var(--primary);
+
+            color: var(--dark);
+
+            font-family: 'Montserrat', sans-serif;
+
+            overflow-x: hidden;
+
+            cursor: none;
+
+        }
+
+
+
+        #custom-cursor {
+
+            width: 20px;
+
+            height: 20px;
+
+            background: var(--accent);
+
+            border-radius: 50%;
+
+            position: fixed;
+
+            pointer-events: none;
+
+            z-index: 9999;
+
+            transition: transform 0.15s ease-out;
+
+        }
+
+
+
+        nav {
+
+            display: flex;
+
+            justify-content: space-between;
+
+            align-items: center;
+
+            padding: 30px 8%;
+
+            position: fixed;
+
+            width: 100%;
+
+            z-index: 1000;
+
+            background: rgba(253, 250, 247, 0.7);
+
+            backdrop-filter: blur(15px);
+
+            border-bottom: 1px solid rgba(212, 163, 115, 0.1);
+
+        }
+
+
+
+        .logo {
+
+            font-family: 'Playfair Display', serif;
+
+            font-size: 28px;
+
+            font-weight: 700;
+
+            letter-spacing: 6px;
+
+        }
+
+
+
+        .nav-links {
+
+            display: flex;
+
+            gap: 40px;
+
+            list-style: none;
+
+        }
+
+
+
+        .nav-links a {
+
+            text-decoration: none;
+
+            color: var(--dark);
+
+            font-size: 11px;
+
+            text-transform: uppercase;
+
+            letter-spacing: 2px;
+
+            font-weight: 600;
+
+            transition: 0.3s;
+
+        }
+
+
+
+        .nav-links a:hover { color: var(--accent); }
+
+
+
+        .hero {
+
+            height: 100vh;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            position: relative;
+
+            overflow: hidden;
+
+        }
+
+
+
+        .hero-bg {
+
+            position: absolute;
+
+            top: 0; left: 0;
+
+            width: 100%; height: 120%;
+
+            background: linear-gradient(rgba(0,0,0,0.2), rgba(0,0,0,0.1)),
+
+                        url('https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9?auto=format&fit=crop&w=1920&q=80');
+
+            background-size: cover;
+
+            background-position: center;
+
+            z-index: -1;
+
+        }
+
+
+
+        .hero-content {
+
+            text-align: center;
+
+            color: white;
+
+            z-index: 10;
+
+        }
+
+
+
+        .hero-content h1 {
+
+            font-family: 'Playfair Display', serif;
+
+            font-size: clamp(3rem, 10vw, 7rem);
+
+            font-weight: 400;
+
+            font-style: italic;
+
+            line-height: 1;
+
+            margin-bottom: 20px;
+
+            text-shadow: 0 10px 30px rgba(0,0,0,0.2);
+
+        }
+
+
+
+        .blob {
+
+            position: absolute;
+
+            background: var(--soft-gold);
+
+            filter: blur(80px);
+
+            border-radius: 50%;
+
+            z-index: 1;
+
+            opacity: 0.4;
+
+        }
+
+
+
+        .section { padding: 120px 10%; }
+
+
+
+        .section-title {
+
+            font-family: 'Playfair Display', serif;
+
+            font-size: 3rem;
+
+            margin-bottom: 60px;
+
+            text-align: center;
+
+        }
+
+
+
+        .product-grid {
+
+            display: grid;
+
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+
+            gap: 50px;
+
+        }
+
+
+
+        .product-card {
+
+            background: var(--white);
+
+            padding: 15px;
+
+            border-radius: 20px;
+
+            transition: 0.6s cubic-bezier(0.165, 0.84, 0.44, 1);
+
+            position: relative;
+
+            opacity: 0;
+
+            transform: translateY(50px);
+
+        }
+
+
+
+        .img-wrapper {
+
+            width: 100%;
+
+            height: 400px;
+
+            overflow: hidden;
+
+            border-radius: 15px;
+
+            margin-bottom: 20px;
+
+        }
+
+
+
+        .product-card img {
+
+            width: 100%; height: 100%;
+
+            object-fit: cover;
+
+            transition: 1.2s cubic-bezier(0.165, 0.84, 0.44, 1);
+
+        }
+
+
+
+        .product-card:hover img { transform: scale(1.1); }
+
+
+
+        .product-card h3 {
+
+            font-family: 'Playfair Display', serif;
+
+            font-size: 1.5rem;
+
+            margin-bottom: 5px;
+
+        }
+
+
+
+        .price {
+
+            color: #888;
+
+            margin-bottom: 15px;
+
+            display: block;
+
+            font-weight: 400;
+
+        }
+
+
+
+        .btn {
+
+            padding: 15px 35px;
+
+            background: var(--dark);
+
+            color: white;
+
+            border: none;
+
+            cursor: pointer;
+
+            text-transform: uppercase;
+
+            letter-spacing: 2px;
+
+            font-size: 10px;
+
+            font-weight: 700;
+
+            transition: 0.4s;
+
+            width: 100%;
+
+        }
+
+
+
+        .btn:hover { background: var(--accent); }
+
+
+
+        .modal {
+
+            display: none;
+
+            position: fixed;
+
+            inset: 0;
+
+            background: rgba(44, 44, 44, 0.8);
+
+            backdrop-filter: blur(5px);
+
+            z-index: 2000;
+
+            justify-content: center;
+
+            align-items: center;
+
+        }
+
+
+
+        .modal-content {
+
+            background: white;
+
+            padding: 60px;
+
+            border-radius: 30px;
+
+            text-align: center;
+
+            transform: scale(0.8);
+
+            opacity: 0;
+
+        }
+
+
+
+        /* Footer Styling */
+
+        footer {
+
+            padding: 60px 0;
+
+            text-align: center;
+
+            background-color: var(--primary);
+
+            border-top: 1px solid rgba(212, 163, 115, 0.1);
+
+        }
+
+
+
+        .copyright-text {
+
+            font-size: 12px;
+
+            letter-spacing: 3px;
+
+            color: var(--dark);
+
+            opacity: 0.7;
+
+            text-transform: uppercase;
+
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+
+
+    <div id="custom-cursor"></div>
+
+
+
+    <nav>
+
+        <div class="logo">LUMIÈRE</div>
+
+        <ul class="nav-links">
+
+            <li><a href="home.html">Home</a></li>
+
+            <li><a href="shop.html">Shop</a></li>
+
+            <li><a href="collections.html">Collections</a></li>
+
+            <li><a href="about.html">About Us</a></li>
+
+            <li><a href="contact.html">Contact Us</a></li>
+
+        </ul>
+
+        <div class="cart-icon" style="font-weight: 600;">BAG (<span id="cart-count">0</span>)</div>
+
+    </nav>
+
+
+
+
+
+    <div class="blob" style="width: 400px; height: 400px; top: 10%; left: -100px;"></div>
+
+    <div class="blob" style="width: 300px; height: 300px; bottom: 20%; right: -50px; background: #f8edeb;"></div>
+
+
+
+    <section class="section" id="products">
+
+        <h2 class="section-title">The Ritual Essentials</h2>
+
+        <div class="product-grid">
+
+            <div class="product-card">
+
+                <div class="img-wrapper">
+
+                    <img src="https://images.unsplash.com/photo-1620916566398-39f1143ab7be?auto=format&fit=crop&w=800&q=80" alt="Serums">
+
+                </div>
+
+                <h3>Silk Glow Serum</h3>
+
+                <span class="price">₹3,750</span>
+
+                <button class="btn" onclick="addToCart('Silk Glow Serum')">Add to Bag</button>
+
+            </div>
+
+
+
+            <div class="product-card">
+
+                <div class="img-wrapper">
+
+                    <img src="https://images.unsplash.com/photo-1556228720-195a672e8a03?auto=format&fit=crop&w=800&q=80" alt="Lipstick">
+
+                </div>
+
+                <h3>Velvet Rose Petal</h3>
+
+                <span class="price">₹2,350</span>
+
+                <button class="btn" onclick="addToCart('Velvet Rose Petal')">Add to Bag</button>
+
+            </div>
+
+
+
+            <div class="product-card">
+
+                <div class="img-wrapper">
+
+                    <img src="https://images.unsplash.com/photo-1612817288484-6f916006741a?auto=format&fit=crop&w=800&q=80" alt="Moisturizer">
+
+                </div>
+
+                <h3>Dewy Cloud Cream</h3>
+
+                <span class="price">₹4,350</span>
+
+                <button class="btn" onclick="addToCart('Dewy Cloud Cream')">Add to Bag</button>
+
+            </div>
+
+
+
+            <div class="product-card">
+
+                <div class="img-wrapper">
+
+                    <img src="https://images.unsplash.com/photo-1608248597279-f99d160bfcbc?auto=format&fit=crop&w=800&q=80" alt="Midnight Recovery Oil">
+
+                </div>
+
+                <h3>Midnight Recovery Oil</h3>
+
+                <span class="price">₹5,350</span>
+
+                <button class="btn" onclick="addToCart('Midnight Recovery Oil')">Add to Bag</button>
+
+            </div>
+
+
+
+            <div class="product-card">
+
+                <div class="img-wrapper">
+
+                    <img src="https://images.unsplash.com/photo-1598440947619-2c35fc9aa908?auto=format&fit=crop&w=800&q=80" alt="Glow Oil">
+
+                </div>
+
+                <h3>Golden Hour Glow</h3>
+
+                <span class="price">₹4,850</span>
+
+                <button class="btn" onclick="addToCart('Golden Hour Glow')">Add to Bag</button>
+
+            </div>
+
+
+
+            <div class="product-card">
+
+                <div class="img-wrapper">
+
+                    <img src="https://images.unsplash.com/photo-1556228578-0d85b1a4d571?auto=format&fit=crop&w=800&q=80" alt="Cleansing Milk">
+
+                </div>
+
+                <h3>Botanical Cleansing Milk</h3>
+
+                <span class="price">₹2,850</span>
+
+                <button class="btn" onclick="addToCart('Botanical Cleansing Milk')">Add to Bag</button>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+
+    <footer>
+
+        <p class="copyright-text">© 2026 LUMIÈRE BEAUTÉ — ALL RIGHTS RESERVED</p>
+
+    </footer>
+
+
+
+    <div class="modal" id="cartModal">
+
+        <div class="modal-content" id="modal-content">
+
+            <h2 id="modalText" style="font-family: 'Playfair Display', serif; font-size: 2.5rem;">Added!</h2>
+
+            <p style="margin: 20px 0; color: #666;">Your radiant journey begins.</p>
+
+            <button class="btn" style="width: auto;" onclick="closeModal()">Continue Browsing</button>
+
+        </div>
+
+    </div>
+
+
+
+    <script>
+
+        gsap.registerPlugin(ScrollTrigger);
+
+
+
+        const cursor = document.getElementById('custom-cursor');
+
+        document.addEventListener('mousemove', (e) => {
+
+            gsap.to(cursor, { x: e.clientX - 10, y: e.clientY - 10, duration: 0.2 });
+
+        });
+
+
+
+        window.addEventListener('load', () => {
+
+            const tl = gsap.timeline();
+
+            tl.from(".hero-bg", { scale: 1.2, duration: 2, ease: "power2.out" })
+
+              .from("#hero-title", { opacity: 0, y: 50, duration: 1.2 }, "-=1")
+
+              .from(".hero-content p", { opacity: 0, duration: 1 }, "-=0.5")
+
+              .from("nav", { y: -100, opacity: 0, duration: 1 }, "-=1");
+
+        });
+
+
+
+        gsap.to(".hero-bg", {
+
+            yPercent: 20,
+
+            ease: "none",
+
+            scrollTrigger: {
+
+                trigger: ".hero",
+
+                start: "top top",
+
+                end: "bottom top",
+
+                scrub: true
+
+            }
+
+        });
+
+
+
+        gsap.utils.toArray(".product-card").forEach((card, i) => {
+
+            gsap.to(card, {
+
+                opacity: 1,
+
+                y: 0,
+
+                duration: 1,
+
+                scrollTrigger: {
+
+                    trigger: card,
+
+                    start: "top 85%",
+
+                }
+
+            });
+
+        });
+
+
+
+        let cartCount = 0;
+
+        function scrollToProducts() {
+
+            document.getElementById('products').scrollIntoView({ behavior: 'smooth' });
+
+        }
+
+
+
+        function addToCart(productName) {
+
+            cartCount++;
+
+            document.getElementById('cart-count').innerText = cartCount;
+
+            const modal = document.getElementById('cartModal');
+
+            const content = document.getElementById('modal-content');
+
+            modal.style.display = 'flex';
+
+            gsap.to(content, { scale: 1, opacity: 1, duration: 0.5, ease: "back.out(1.7)" });
+
+        }
+
+
+
+        function closeModal() {
+
+            const content = document.getElementById('modal-content');
+
+            gsap.to(content, { scale: 0.8, opacity: 0, duration: 0.3, onComplete: () => {
+
+                document.getElementById('cartModal').style.display = 'none';
+
+            }});
+
+        }
+
+
+
+        const hoverables = document.querySelectorAll('button, a, .product-card');
+
+        hoverables.forEach(item => {
+
+            item.onmouseenter = () => gsap.to(cursor, { scale: 3, background: 'rgba(212, 163, 115, 0.3)' });
+
+            item.onmouseleave = () => gsap.to(cursor, { scale: 1, background: '#d4a373' });
+
+        });
+
+    </script>
+
+</body>
+
+</html>
